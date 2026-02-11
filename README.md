@@ -24,12 +24,41 @@
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+``` bash 
+project implemented using hexagonal architecture.
+
+# Tasks
+created tasks module with endpoints:
+
+● list tasks – get all or filtered tasks (only for logged in users)
+● create tasks – create new task (unit test added)
+● edit tasks – update task (only creator)
+● delete tasks – delete task (only creator)
+● assign people to tasks – assign user to task. simply adds assignee to the task. could be improved by adding a separate endpoint to unassign
+
+dto validation added using class-validator.
+
+# Auth
+created auth module with endpoint:
+
+● login – authenticate user by email and password, returns { user, accessToken }
+
+# Prisma
+prisma schema updated:
+
+task: title, description
+user: name, email, password (hashed)
+
+# Seed
+added seed to create 10 default users
+```
 
 ## Project setup
 
 ```bash
 $ npm install
+
+# and create .env file based by a variables in a .env.example
 ```
 
 ## Compile and run the project
