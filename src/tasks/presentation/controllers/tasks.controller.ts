@@ -6,11 +6,11 @@ import {
   Param,
   Patch,
   Post,
-  Query,
   UseGuards,
 } from '@nestjs/common';
 import { JwtAuthGuard } from '../../../shared/presentation/guards/jwt-auth.guard';
 import { CurrentUser } from '../../../shared/presentation/decorators/current-user.decorator';
+import { AuthenticatedUser } from '../../../shared/presentation/types/authenticated-user.type';
 import { CreateTaskUseCase } from '../../application/use-cases/create-task.use-case';
 import { ListTasksUseCase } from '../../application/use-cases/list-tasks.use-case';
 import { UpdateTaskUseCase } from '../../application/use-cases/update-task.use-case';
@@ -35,16 +35,16 @@ export class TasksController {
   @Post()
   async create(
     @Body() createTaskDto: CreateTaskDto,
-    @CurrentUser() user: any,
+    @CurrentUser() user: AuthenticatedUser,
   ): Promise<TaskResponseDto> {
     return this.createTaskUseCase.execute(createTaskDto, user.userId);
   }
 
   @Get()
   async findAll(
-    @Query('creatorId') creatorId?: string,
+    @CurrentUser() user: AuthenticatedUser,
   ): Promise<TaskResponseDto[]> {
-    const filters = creatorId ? { creatorId } : undefined;
+    const filters = { creatorId: user.userId };
     return this.listTasksUseCase.execute(filters);
   }
 
@@ -52,7 +52,7 @@ export class TasksController {
   async update(
     @Param('id') id: string,
     @Body() updateTaskDto: UpdateTaskDto,
-    @CurrentUser() user: any,
+    @CurrentUser() user: AuthenticatedUser,
   ): Promise<TaskResponseDto> {
     return this.updateTaskUseCase.execute(id, updateTaskDto, user.userId);
   }
@@ -60,7 +60,7 @@ export class TasksController {
   @Delete(':id')
   async delete(
     @Param('id') id: string,
-    @CurrentUser() user: any,
+    @CurrentUser() user: AuthenticatedUser,
   ): Promise<void> {
     return this.deleteTaskUseCase.execute(id, user.userId);
   }
